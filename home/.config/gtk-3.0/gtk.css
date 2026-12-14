@@ -36,14 +36,6 @@
 	box-shadow: none;
 }
 
-#launcher-17 button {
-	background-color: #9ece6a;
-	border-radius: 999px;
-	margin: 10px;
-	padding: 0px 4px;
-	box-shadow: none;
-}
-
 .xfce4-panel.background .tasklist button {
 	font-size: 12px;
 	padding-left: 6px;
@@ -139,32 +131,20 @@ VteTerminal, vte-terminal {
 /* --- added: colored pills for the dark launcher icons (old IDs were whiskermenu / launcher-17) --- */
 #launcher-2 button { background-color: #7aa2f7; border-radius: 999px; margin: 9px 4px; padding: 0px 5px; box-shadow: none; }
 #launcher-2 button:hover { background-color: #9bb8f9; }
-#launcher-17 button:hover { background-color: #b5dc8c; }
-#launcher-2 image, #launcher-17 image { -gtk-icon-transform: scale(0.8); }
-#launcher-17 button { margin: 9px 4px; }
+#launcher-2 image { -gtk-icon-transform: scale(0.8); }
 #clock-button label { font-size: 11px; }
 #separator-5 { margin: 12px 4px; }
-#launcher-18 button { background-color: #7aa2f7; border-radius: 999px; margin: 11px 4px; padding: 0px 4px; box-shadow: none; color: #1a1b26; }
-#launcher-18 button:hover { background-color: #9bb8f9; }
-#launcher-18 image { -gtk-icon-transform: scale(0.75); color: #1a1b26; }
 #genmon-7, #genmon-7 * { background-color: transparent; box-shadow: none; color: rgba(192, 202, 245, 0.8); }
 #genmon-7 label { font-weight: bold; }
 /* two-line clock: no plugin margin, so both lines fit the 45px dock */
 #genmon-7, #genmon-7 > *, #genmon-7 box, #genmon-7 label { margin: 0; padding: 0; }
 #genmon-7 { padding: 0 6px; }
-#launcher-19 button { background-color: #f7768e; border-radius: 999px; margin: 11px 4px; padding: 0px 4px; box-shadow: none; }
-#launcher-19 button:hover { background-color: #ff95a8; }
-#launcher-19 image { -gtk-icon-transform: scale(0.75); color: #1a1b26; }
 /* --- clickable pills: GTK ignores clicks on CSS margins, so the space around the pill
    was dead and only the icon reacted. Same spacing as a transparent border (which is
    clickable); background-clip keeps the pill the same size. --- */
-#launcher-2 button, #launcher-17 button {
+#launcher-2 button {
 	margin: 0;
 	border: solid transparent; border-width: 9px 4px;
 	background-clip: padding-box;
 }
-#launcher-18 button, #launcher-19 button {
-	margin: 0;
-	border: solid transparent; border-width: 11px 4px;
-	background-clip: padding-box;
-}
+/* System stats, Bluetooth and Power are plain tray buttons like volume and battery, not pills */
