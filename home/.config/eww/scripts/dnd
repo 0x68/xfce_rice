@@ -1,0 +1,9 @@
+#!/bin/bash
+# notifications on/off (xfce4-notifyd). bell E91E / bell-off E91F
+st=$(xfconf-query -c xfce4-notifyd -p /do-not-disturb 2>/dev/null)
+case $1 in
+  --toggle) [ "$st" = true ] && v=false || v=true
+            xfconf-query -c xfce4-notifyd -n -p /do-not-disturb -t bool -s $v ;;
+  --icon)   [ "$st" = true ] && printf '' || printf '' ;;
+  --text)   [ "$st" = true ] && echo "Quiet" || echo "Alerts" ;;
+esac

@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Gmail unread count for the dashboard (IMAP + app password from the GNOME keyring).
+   gmail --text    tile text, notifies on new mail
+   gmail --click   open Gmail, or the setup dialog if not configured
+   gmail --setup   dialog: address + app password, tested, stored in the keyring"""
+import imaplib, email, email.header, json, os, subprocess, sys
+import gi
+gi.require_version("Secret", "1")
+from gi.repository import Secret
+
+CONF = os.path.expanduser("~/.config/eww/gmail.json")
+STATE = os.path.expanduser("~/.cache/eww/gmail-last")
+SCHEMA = Secret.Schema.new("org.miserable.eww.gmail", Secret.SchemaFlags.NONE,
+                           {"service": Secret.SchemaAttributeType.STRING,
+                            "account": Secret.SchemaAttributeType.STRING})
+
+def account():
+    try:
+        return json.load(open(CONF))["address"]
+    except Exception:
+        return None
+
+def password(addr):
+    return Secret.password_lookup_sync(SCHEMA, {"service": "eww-gmail", "account": addr}, None)
+
+def login(addr, pw):
+    m = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=15)
+    m.login(addr, pw)
+    m.select("INBOX", readonly=True)
+    return m
+
+def dec(h):
+    return "".join(p.decode(c or "utf-8", "replace") if isinstance(p, bytes) else p
+                   for p, c in email.header.decode_header(h or ""))
+
+def text():
+    addr = account()
+    pw = addr and password(addr)
+    if not pw:
+        return "Einrichten"
+    try:
+        m = login(addr, pw)
+        ids = m.search(None, "UNSEEN")[1][0].split()
+        n = len(ids)
+        try:
+            last = int(open(STATE).read())
+        except Exception:
+            last = n
+        if n > last and ids:
+            hdr = m.fetch(ids[-1], "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT)])")[1][0][1]
+            msg = email.message_from_bytes(hdr)
+            frm = email.utils.parseaddr(dec(msg["From"]))
+            new = n - last
+            subprocess.Popen(["notify-send", "-i", "mail-unread", "-a", "Gmail",
+                              f"{new} neue Mail" + ("s" if new > 1 else "") + f" · {frm[0] or frm[1]}",
+                              dec(msg["Subject"])])
+        os.makedirs(os.path.dirname(STATE), exist_ok=True)
+        open(STATE, "w").write(str(n))
+        m.logout()
+        return "Keine neuen" if n == 0 else f"{n} neu"
+    except imaplib.IMAP4.error:
+        return "Login fehlgeschlagen"
+    except Exception:
+        return "Offline"
+
+def setup():
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import Gtk
+    d = Gtk.Dialog(title="Gmail für das Dashboard", flags=0)
+    d.add_buttons("Abbrechen", Gtk.ResponseType.CANCEL, "Speichern", Gtk.ResponseType.OK)
+    d.set_default_response(Gtk.ResponseType.OK)
+    box = d.get_content_area(); box.set_spacing(8); box.set_border_width(14)
+    info = Gtk.Label(xalign=0, wrap=True, max_width_chars=48)
+    info.set_markup("Gmail braucht ein <b>App-Passwort</b> (nicht dein normales Passwort; "
+                    "setzt 2-Faktor-Anmeldung voraus):\n"
+                    "<a href='https://myaccount.google.com/apppasswords'>myaccount.google.com/apppasswords</a>\n\n"
+                    "Das Passwort wird verschlüsselt im GNOME-Schlüsselbund gespeichert.")
+    a = Gtk.Entry(placeholder_text="name@gmail.com", text=account() or "", activates_default=True)
+    p = Gtk.Entry(placeholder_text="App-Passwort (16 Zeichen)", visibility=False, activates_default=True)
+    err = Gtk.Label(xalign=0)
+    for w in (info, a, p, err): box.add(w)
+    d.show_all()
+    while d.run() == Gtk.ResponseType.OK:
+        addr, pw = a.get_text().strip(), p.get_text().replace(" ", "")
+        try:
+            login(addr, pw).logout()
+        except Exception as e:
+            err.set_markup(f"<span foreground='#f7768e'>Anmeldung fehlgeschlagen: {e}</span>")
+            continue
+        Secret.password_store_sync(SCHEMA, {"service": "eww-gmail", "account": addr},
+                                   Secret.COLLECTION_DEFAULT, f"Gmail App-Passwort ({addr})", pw, None)
+        os.makedirs(os.path.dirname(CONF), exist_ok=True)
+        json.dump({"address": addr}, open(CONF, "w"))
+        try: os.remove(STATE)
+        except OSError: pass
+        subprocess.run([os.path.expanduser("~/.local/bin/eww"), "poll", "GMAIL"])
+        break
+    d.destroy()
+
+arg = sys.argv[1] if len(sys.argv) > 1 else "--text"
+if arg == "--setup":
+    setup()
+elif arg == "--click":
+    if account() and password(account()):
+        subprocess.Popen(["xdg-open", "https://mail.google.com"])
+    else:
+        setup()
+else:
+    print(text())

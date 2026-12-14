@@ -1,0 +1,5 @@
+#!/bin/sh
+# reload button: fetch now and push the new values into the open widget
+cd "$HOME/.config/eww" || exit 1
+./scripts/weather --force || notify-send "Weather" "Could not reach wttr.in" -i weather-severe-alert
+for v in weathericon tempt descr location; do "$HOME/.local/bin/eww" poll "$v"; done

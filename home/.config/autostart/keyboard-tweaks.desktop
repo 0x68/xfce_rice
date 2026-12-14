@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Keyboard tweaks
+Comment=Caps Lock as Escape, system beep off
+Exec=sh -c 'sleep 2; setxkbmap -option caps:escape; xset b off'
+X-GNOME-Autostart-enabled=true
+Hidden=false

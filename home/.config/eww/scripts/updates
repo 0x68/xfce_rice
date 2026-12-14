@@ -1,0 +1,3 @@
+#!/bin/sh
+n=$(apt list --upgradable 2>/dev/null | grep -c upgradable)
+[ "$n" -gt 99 ] && echo "99+" || echo "$n"

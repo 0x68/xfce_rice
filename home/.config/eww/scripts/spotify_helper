@@ -1,0 +1,50 @@
+#!/bin/bash
+# Now-playing card for whatever MPRIS player is active (was Spotify-only).
+D="$HOME/.cache/eww/music"; mkdir -p "$D"
+FALLBACK="$HOME/.config/eww/images/music-fallback.png"
+pc() { playerctl "$@" 2>/dev/null; }
+# push new values into the open card right away instead of waiting for the next poll
+refresh() {
+  local E="$HOME/.local/bin/eww"
+  "$E" poll player_status
+  [ "$1" = all ] && for v in song_title song_artist song_art; do "$E" poll "$v"; done
+}
+
+case $1 in
+  --echo_song_art) echo "$D/cover.png" ;;
+  --get_song_art)
+    url=$(pc metadata mpris:artUrl)
+    [ "$url" = "$(cat "$D/last" 2>/dev/null)" ] && [ -f "$D/cover.png" ] && exit 0
+    case $url in
+      file://*) f="${url#file://}"; cp "$(printf '%b' "${f//%/\\x}")" "$D/temp" ;;
+      http*)    curl -sf --max-time 5 "$url" -o "$D/temp" ;;
+      *)        cp "$FALLBACK" "$D/temp" ;;
+    esac || cp "$FALLBACK" "$D/temp"
+    convert "$D/temp" -gravity center +repage -alpha set -channel A \
+      -sparse-color Barycentric '%[fx:w*2/32],0 opaque  %[fx:w+0.5],0 transparent' \
+      -evaluate multiply 0.5 "$D/cover.png" 2>/dev/null || cp "$D/temp" "$D/cover.png"
+    echo "$url" > "$D/last" ;;
+  --get_song_artist)
+    if [ -z "$(pc metadata title)" ]; then echo "Klicken für YouTube Music"
+    else a=$(pc metadata artist); echo "${a:-YouTube}"; fi ;;
+  --get_song_title)
+    t=$(pc metadata title)
+    if [ -z "$t" ]; then echo "Nichts läuft"
+    elif [ ${#t} -le 24 ]; then echo "$t"; else echo "${t:0:22}…"; fi ;;
+  --open)
+    # nothing playing: open YouTube Music; otherwise play/pause
+    if [ -z "$(pc metadata title)" ]; then
+      "$HOME/.local/bin/eww" close sidebar; xdg-open https://music.youtube.com >/dev/null 2>&1 &
+    else
+      before=$(pc status); pc play-pause
+      for _ in 1 2 3 4 5 6 7 8 9 10; do [ "$(pc status)" != "$before" ] && break; sleep 0.05; done
+      refresh
+    fi ;;
+  --next|--prev)
+    [ "$1" = --next ] && pc next || pc previous
+    sleep 0.4; refresh all ;;
+  --get_player_status)
+    # pause E9AE / play E9BA
+    [ "$(pc status)" = Playing ] && printf '' || printf '' ;;
+esac
+exit 0

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Bluetooth
+Exec=blueman-manager
+Icon=bluetooth-active-symbolic
+Terminal=false
+StartupNotify=false

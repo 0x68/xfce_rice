@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=xss-lock
+Comment=Lock with i3lock-color on idle and before suspend
+Exec=xss-lock -- @HOME@/.local/bin/miserable-lock
+OnlyShowIn=XFCE;

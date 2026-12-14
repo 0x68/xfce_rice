@@ -1,0 +1,9 @@
+#!/bin/sh
+# Lock with i3lock-color right after LightDM autologged this user in, so i3lock-color
+# is the screen you see at login. A normal password login is not locked again.
+# Autostarted by ~/.config/autostart/lock-on-login.desktop.
+autologin=$(grep -hs '^[[:space:]]*autologin-user[[:space:]]*=' \
+  /etc/lightdm/lightdm.conf /etc/lightdm/lightdm.conf.d/*.conf /usr/share/lightdm/lightdm.conf.d/*.conf |
+  tail -n 1 | sed 's/^[^=]*=[[:space:]]*//; s/[[:space:]]*$//')
+[ "$autologin" = "$(id -un)" ] || exit 0
+exec "$HOME/.local/bin/miserable-lock"

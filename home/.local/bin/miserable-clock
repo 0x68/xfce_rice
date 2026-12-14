@@ -1,0 +1,3 @@
+#!/bin/sh
+printf '<txt>%s\n%s</txt><txtclick>%s calendarevent</txtclick><tool>%s</tool>\n' \
+  "$(date +%H)" "$(date +%M)" "$HOME/.local/bin/eww-toggle" "$(date '+%A, %d %B %Y')"

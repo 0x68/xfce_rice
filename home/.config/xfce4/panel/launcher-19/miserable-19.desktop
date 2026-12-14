@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Power
+Exec=@HOME@/.local/bin/miserable-power
+Icon=system-shutdown-symbolic
+Terminal=false
+StartupNotify=false

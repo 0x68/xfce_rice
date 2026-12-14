@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=System stats
+Exec=@HOME@/.local/bin/eww-toggle sysstat
+Icon=@HOME@/.assets/activity.svg
+Terminal=false
+StartupNotify=false

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Lock with i3lock-color. Used by xflock4 (Ctrl+Alt+L, power menu) and xss-lock (idle, suspend).
+# Already locked? Then do nothing: a second i3lock can't grab the keyboard.
+pgrep -u "$(id -u)" -x i3lock-color >/dev/null && exit 0
+# blurred copy of the wallpaper is cached once, then reused
+[ -f "$HOME/lockscreen.png" ] && exec "$HOME/.local/bin/lock.sh" "$@"
+exec "$HOME/.local/bin/lock.sh" --bg "$HOME/.local/share/backgrounds/nomanssky.png" "$@"

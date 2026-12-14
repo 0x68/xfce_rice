@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Expose
+Exec=@HOME@/.local/bin/skippy.sh
+Icon=@HOME@/.assets/stack.svg
+Terminal=false
+StartupNotify=false

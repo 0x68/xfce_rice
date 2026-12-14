@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=picom
+Exec=picom --config @HOME@/.config/picom.conf
+X-GNOME-Autostart-enabled=true

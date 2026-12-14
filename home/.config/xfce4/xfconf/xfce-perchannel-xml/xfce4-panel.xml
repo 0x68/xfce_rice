@@ -1,0 +1,109 @@
+<?xml version="1.1" encoding="UTF-8"?>
+
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="array">
+    <value type="int" value="2"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-2" type="empty">
+      <property name="position" type="string" value="p=10;x=3192;y=1416"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="length" type="double" value="91.687499999999986"/>
+      <property name="size" type="uint" value="45"/>
+      <property name="icon-size" type="uint" value="25"/>
+      <property name="nrows" type="uint" value="1"/>
+      <property name="mode" type="uint" value="0"/>
+      <property name="border-width" type="uint" value="0"/>
+      <property name="enable-struts" type="bool" value="true"/>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0.10196078431372549"/>
+        <value type="double" value="0.10588235294117647"/>
+        <value type="double" value="0.14901960784313725"/>
+        <value type="double" value="1"/>
+      </property>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="2"/>
+        <value type="int" value="12"/>
+        <value type="int" value="4"/>
+        <value type="int" value="13"/>
+        <value type="int" value="11"/>
+        <value type="int" value="6"/>
+        <value type="int" value="14"/>
+        <value type="int" value="18"/>
+        <value type="int" value="15"/>
+        <value type="int" value="5"/>
+        <value type="int" value="1"/>
+        <value type="int" value="16"/>
+        <value type="int" value="8"/>
+        <value type="int" value="7"/>
+        <value type="int" value="17"/>
+        <value type="int" value="19"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-2" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="miserable-2.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-12" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="miserable-12.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-4" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="miserable-4.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-13" type="string" value="pager">
+      <property name="miniature-view" type="bool" value="false"/>
+      <property name="rows" type="uint" value="1"/>
+    </property>
+    <property name="plugin-11" type="string" value="docklike"/>
+    <property name="plugin-6" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-14" type="string" value="xfce4-clipman-plugin"/>
+    <property name="plugin-18" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="miserable-18.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-15" type="string" value="xkb">
+      <property name="display-type" type="uint" value="1"/>
+      <property name="display-name" type="uint" value="0"/>
+      <property name="caps-lock-indicator" type="bool" value="false"/>
+    </property>
+    <property name="plugin-5" type="string" value="separator">
+      <property name="style" type="uint" value="1"/>
+      <property name="expand" type="bool" value="false"/>
+    </property>
+    <property name="plugin-1" type="string" value="pulseaudio">
+      <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
+    </property>
+    <property name="plugin-16" type="string" value="power-manager-plugin"/>
+    <property name="plugin-8" type="string" value="notification-plugin"/>
+    <property name="plugin-7" type="string" value="genmon">
+      <property name="command" type="string" value="@HOME@/.local/bin/miserable-clock"/>
+      <property name="use-label" type="bool" value="false"/>
+      <property name="update-period" type="int" value="10000"/>
+      <property name="font" type="string" value="Overpass Bold 9"/>
+      <property name="text" type="string" value="(genmon)"/>
+      <property name="enable-single-row" type="bool" value="true"/>
+    </property>
+    <property name="plugin-19" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="miserable-19.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-17" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="miserable-17.desktop"/>
+      </property>
+    </property>
+  </property>
+</channel>

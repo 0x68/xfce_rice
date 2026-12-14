@@ -1,0 +1,27 @@
+(defwidget spotify []
+	(box :class "genwin"
+	     :style "padding: 0"
+	     :tooltip "Spotify"
+	    (box :class "music-player" :orientation "h" :space-evenly "false"
+            (box :class "song-art" :style "background-image: url('${art}')" :tooltip "${song_artist} - ${song_title}" song_art
+                (eventbox :cursor "pointer" :onclick "scripts/spotify_helper --open"
+                (box :class "music-info" :orientation "v" :space-evenly "false"
+                    (box :class "np" :orientation "h" :space-evenly "false"
+                        (label :class "now-playing" :text "Läuft gerade")
+                    )
+                    (box :class "title" :orientation "h" :space-evenly "false"
+                        (label :class "song-title" :text song_title)
+                    )
+                    (box :class "artist" :orientation "h" :space-evenly "false"
+                        (label :class "song-artist" :text song_artist)
+                    )
+                ))
+            )
+        	(box :class "song-controls" :orientation "v"
+            	(button :onclick "scripts/spotify_helper --next" "")
+            	(button :class "play-pause" :onclick "scripts/spotify_helper --open" player_status)
+                (button :onclick "scripts/spotify_helper --prev" "")
+            )
+        )
+    )
+)

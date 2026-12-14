@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=skippy-xd daemon
+Exec=@HOME@/.local/bin/skippy-xd --start-daemon
+X-GNOME-Autostart-enabled=true

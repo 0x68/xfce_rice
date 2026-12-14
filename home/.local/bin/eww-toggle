@@ -1,0 +1,9 @@
+#!/bin/sh
+# open/close an eww window, starting exactly one daemon first if needed
+EWW="$HOME/.local/bin/eww"
+[ -x "$EWW" ] || { notify-send "eww is not installed"; exit 1; }
+if ! "$EWW" ping >/dev/null 2>&1; then
+  "$EWW" daemon
+  i=0; until "$EWW" ping >/dev/null 2>&1 || [ $i -ge 50 ]; do sleep 0.1; i=$((i+1)); done
+fi
+exec "$EWW" open --toggle "$1"

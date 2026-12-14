@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Lock on login
+Comment=Show the i3lock-color lockscreen when LightDM logged in automatically
+Exec=@HOME@/.local/bin/miserable-login-lock
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

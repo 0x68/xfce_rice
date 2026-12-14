@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Dashboard
+Exec=@HOME@/.local/bin/eww-toggle sidebar
+Icon=@HOME@/.assets/Menu.svg
+Terminal=false
+StartupNotify=false

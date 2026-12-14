@@ -1,0 +1,82 @@
+;; **** Structures *****************************************
+(include "sidebar/struct/statusbox.yuck")
+(include "sidebar/struct/smallbox.yuck")
+
+;; **** Widgets ********************************************
+(include "sidebar/profile.yuck")
+(include "sidebar/weather.yuck")
+(include "sidebar/spotify.yuck")
+
+;; **** Sidebar ********************************************
+(defwidget sidebar []
+
+	(eventbox	:onhoverlost "eww close sidebar"
+		(box :class "container"
+			 :orientation "v"
+			 :space-evenly false
+			 
+			(profile)
+			(box :height 170
+	        	 :width 340
+	        	(weather)
+	        	(box :orientation "v"
+	        		(statusbox  :classes BAT_CLASS
+								:icon BAT_ICON
+								:header "${BAT_PERC}%"
+								:description BAT_STATUS
+					)
+	        		(statusbox  :classes WIFI_STATUS
+                				:icon WIFI_ICON
+                				:header "Wi-Fi"
+                				:description SSID
+    				)
+	        	)
+	        )
+
+	        (box :orientation "h"
+	        	 :space-evenly "false"
+	        	(box :height 85 :width 85 :tooltip "Notifications: ${DND_TEXT}. Click to toggle do-not-disturb"
+	        		(eventbox :cursor "pointer"
+	        		          :onclick "scripts/dnd --toggle; ~/.local/bin/eww poll DND_ICON"
+	        			(smallbox :icon DND_ICON :description "")))
+	        	(box :height 85 :width 85 :tooltip "Volume ${VOL_TEXT}. Click to mute, scroll to change"
+	        		(eventbox :cursor "pointer"
+	        		          :onclick "scripts/volume --toggle; ~/.local/bin/eww poll VOL_ICON; ~/.local/bin/eww poll VOL_TEXT"
+	        		          :onscroll "scripts/volume --{}; ~/.local/bin/eww poll VOL_ICON; ~/.local/bin/eww poll VOL_TEXT"
+	        			(smallbox :icon VOL_ICON :description "")))
+	        	(box :height 85 :width 85 :tooltip "Screenshot of a region"
+	        		(eventbox :cursor "pointer"
+	        		          :onclick "~/.local/bin/eww close sidebar; sleep 0.3; xfce4-screenshooter -r"
+	        			(smallbox :icon "" :description "")))
+	        	(box :height 85 :width 85 :tooltip "Available updates: click to install"
+	        		(eventbox :cursor "pointer"
+	        		          :onclick "~/.local/bin/eww close sidebar; xfce4-terminal --hold -x sh -c 'sudo apt update && sudo apt upgrade'"
+	        			(smallbox :icon "" :description UPDATES)))
+	        )
+	        
+	        (box :orientation "h" :height 70
+	        	(eventbox :cursor "pointer" :onclick "scripts/gmail --click &"
+	        	          :tooltip "Gmail: Klick öffnet Gmail (oder die Einrichtung)"
+	        		(statusbox :classes "gmail" :icon "" :header "Gmail" :description GMAIL))
+	        	(eventbox :cursor "pointer"
+	        	          :onclick "~/.local/bin/eww close sidebar; xdg-open https://drive.google.com &"
+	        	          :tooltip "Google Drive öffnen"
+	        		(statusbox :classes "drive" :icon "" :header "Drive" :description "Öffnen"))
+	        )
+
+	        (box :height 170
+	        	 (spotify)
+	    	)
+		)
+	)
+)
+
+;; **** Sidebar Window ************************************
+(defwindow sidebar :stacking "fg"
+				  :focusable false
+				  :screen 1
+	    		  :geometry (geometry   :x 26
+	    								:y -57
+	    								:anchor "left bottom")
+					(sidebar)
+)

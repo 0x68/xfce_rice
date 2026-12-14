@@ -1,0 +1,10 @@
+#!/bin/bash
+# default output: mute state + level. volume EA0B / muted EA0C
+case $1 in
+  --toggle) pactl set-sink-mute @DEFAULT_SINK@ toggle ;;
+  --up)     pactl set-sink-volume @DEFAULT_SINK@ +5% ;;
+  --down)   pactl set-sink-volume @DEFAULT_SINK@ -5% ;;
+  --icon)   pactl get-sink-mute @DEFAULT_SINK@ | grep -q yes && printf '' || printf '' ;;
+  --text)   pactl get-sink-mute @DEFAULT_SINK@ | grep -q yes && echo "muted" ||
+            pactl get-sink-volume @DEFAULT_SINK@ | grep -o '[0-9]*%' | head -1 ;;
+esac

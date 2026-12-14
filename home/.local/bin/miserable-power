@@ -1,0 +1,29 @@
+#!/bin/bash
+# Power menu in the rofi style of the rice. miserable-power [menu|lock|logout|suspend|reboot|poweroff]
+R=(rofi -dmenu -i -no-custom -theme-str 'window {width: 340px;} inputbar {enabled: false;} listview {lines: 5; fixed-height: false;} element-icon {enabled: false;}')
+
+confirm() { # $1 = question
+  [ "$(printf 'Ja\nAbbrechen\n' | "${R[@]}" -mesg "$1" -theme-str 'listview {lines: 2;}')" = Ja ]
+}
+act() {
+  case $1 in
+    lock)     xflock4 ;;
+    suspend)  xfce4-session-logout --suspend ;;
+    logout)   confirm "Wirklich abmelden?"     && xfce4-session-logout --logout ;;
+    reboot)   confirm "Wirklich neu starten?"  && xfce4-session-logout --reboot ;;
+    poweroff) confirm "Wirklich ausschalten?"  && xfce4-session-logout --halt ;;
+  esac
+}
+# second press while a rofi menu is open just closes it
+if pgrep -x rofi >/dev/null; then pkill -x rofi; exit 0; fi
+"$HOME/.local/bin/eww" close sidebar >/dev/null 2>&1
+case ${1:-menu} in
+  menu)
+    c=$(printf '   Sperren\n   Abmelden\n   Bereitschaft\n   Neu starten\n   Ausschalten\n' |
+        "${R[@]}" -theme-str 'element-text {font: "feather, Overpass 13";}')
+    case $c in
+      *Sperren) act lock ;; *Abmelden) act logout ;; *Bereitschaft) act suspend ;;
+      *"Neu starten") act reboot ;; *Ausschalten) act poweroff ;;
+    esac ;;
+  *) act "$1" ;;
+esac
